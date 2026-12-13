@@ -23,9 +23,9 @@ func (e Error) GetSrvcErr() srvcErr {
 }
 
 func (e Error) Error() string {
-	return errors.Join(e.srvcErr.Unwrap(), e.appErr).Error()
+	return errors.Join(e.srvcErr, e.appErr).Error()
 }
 
 func (e Error) Unwrap() error {
-	return errors.Join(e.srvcErr.Unwrap(), e.appErr)
+	return errors.Join(e.srvcErr, e.appErr)
 }

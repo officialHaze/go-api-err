@@ -27,7 +27,7 @@ func (h errBadRequest) GetStatus() int {
 	return http.StatusBadRequest
 }
 
-func (h errBadRequest) SetErr(msgs ...string) errBadRequest {
+func (h errBadRequest) SetErr(msgs ...string) srvcErr {
 	if len(msgs) <= 0 {
 		return h
 	}
@@ -64,7 +64,7 @@ func (h errInternal) GetStatus() int {
 	return http.StatusInternalServerError
 }
 
-func (h errInternal) SetErr(msgs ...string) errInternal {
+func (h errInternal) SetErr(msgs ...string) srvcErr {
 	if len(msgs) <= 0 {
 		return h
 	}
@@ -101,7 +101,7 @@ func (h errForbidden) GetStatus() int {
 	return http.StatusForbidden
 }
 
-func (h errForbidden) SetErr(msgs ...string) errForbidden {
+func (h errForbidden) SetErr(msgs ...string) srvcErr {
 	if len(msgs) <= 0 {
 		return h
 	}
@@ -138,7 +138,7 @@ func (h errUnauthorized) GetStatus() int {
 	return http.StatusUnauthorized
 }
 
-func (h errUnauthorized) SetErr(msgs ...string) errUnauthorized {
+func (h errUnauthorized) SetErr(msgs ...string) srvcErr {
 	if len(msgs) <= 0 {
 		return h
 	}
